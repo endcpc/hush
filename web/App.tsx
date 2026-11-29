@@ -8,6 +8,7 @@ import { Login } from './views/Login';
 import { MembersView } from './views/MembersView';
 import { MobileBar, MobileDrawer, Sidebar } from './components/Shell';
 import { ToastProvider, useToast } from './components/Toast';
+import { UpdateBanner } from './components/UpdateBanner';
 import { AlertIcon } from './components/Icons';
 import { BrandMark, Button, Field, Modal, Spinner } from './components/ui';
 
@@ -78,6 +79,7 @@ export default function App() {
 
   return (
     <ToastProvider>
+      <UpdateBanner />
       <Workspace session={session} onSession={setSession} />
     </ToastProvider>
   );

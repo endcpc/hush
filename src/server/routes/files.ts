@@ -62,7 +62,7 @@ export const DESCRIPTION_MAX = 1000;
 /** 上傳的檔案必須附描述或備註。 */
 function requireDescription(value: unknown): string {
   const text = typeof value === 'string' ? value.trim() : '';
-  if (!text) throw new HttpError(400, 'description_required', '上傳檔案必須填寫描述或備註。');
+  if (!text) throw new HttpError(400, 'description_required', '上傳檔案必須填寫描述或備註。如果沒有出現填寫描述的視窗，請重新整理頁面，更新到最新版本。');
   if (text.length > DESCRIPTION_MAX) {
     throw new HttpError(400, 'invalid_field', `描述不可超過 ${DESCRIPTION_MAX} 個字元。`);
   }

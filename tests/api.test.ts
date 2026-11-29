@@ -359,7 +359,10 @@ describe('Hush API', () => {
         body: { name: 'x.txt', size: 3, mime: 'text/plain', description },
       });
       expect(res.status).toBe(400);
-      expect((await res.json()).error.code).toBe('description_required');
+      const { error } = await res.json();
+      expect(error.code).toBe('description_required');
+      // 舊版前端（沒有描述視窗）只會顯示這段文字，所以要告訴成員重新整理。
+      expect(error.message).toContain('重新整理');
     }
     const tooLong = await call('/api/files/presign', {
       method: 'POST',

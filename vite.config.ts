@@ -16,6 +16,25 @@ function cloudflarePages(): Plugin {
   };
 }
 
+/**
+ * 每次建置一個版本號：寫進前端程式（__HUSH_BUILD__）與 dist/version.json。
+ * 前端比對兩者，發現伺服器上有新版本時提示重新整理（手機分頁常常幾天不重新載入）。
+ */
+const BUILD_ID = `${(process.env.COMMIT_REF ?? 'local').slice(0, 12)}-${Date.now().toString(36)}`;
+
+function versionFile(): Plugin {
+  return {
+    name: 'hush-version-file',
+    apply: 'build',
+    closeBundle() {
+      writeFileSync(
+        fileURLToPath(new URL('./dist/version.json', import.meta.url)),
+        `${JSON.stringify({ build: BUILD_ID })}\n`,
+      );
+    },
+  };
+}
+
 const projectRoot = fileURLToPath(new URL('.', import.meta.url));
 
 export default defineConfig({
@@ -24,7 +43,8 @@ export default defineConfig({
     root: projectRoot,
     include: ['tests/**/*.test.ts'],
   },
-  plugins: [react(), tailwindcss(), cloudflarePages()],
+  define: { __HUSH_BUILD__: JSON.stringify(BUILD_ID) },
+  plugins: [react(), tailwindcss(), cloudflarePages(), versionFile()],
   build: {
     outDir: '../dist',
     emptyOutDir: true,
