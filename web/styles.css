@@ -70,6 +70,13 @@
 }
 
 @layer components {
+  /* 自己發的訊息泡泡是紫色底，全域的紫色選取色會跟底色混在一起，選取時看不出選了哪些字 */
+  .bubble-own::selection,
+  .bubble-own *::selection {
+    background: rgba(255, 255, 255, 0.92);
+    color: #2a1f8f;
+  }
+
   .panel {
     @apply rounded-2xl border border-white/[0.07] bg-white/[0.03];
   }

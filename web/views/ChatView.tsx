@@ -451,7 +451,7 @@ export function ChatView({
                                 className={cx(
                                   'max-w-full whitespace-pre-wrap break-words [overflow-wrap:anywhere] rounded-2xl px-3.5 py-2.5 text-[14.5px] leading-relaxed',
                                   own
-                                    ? 'rounded-br-md bg-gradient-to-br from-[#7b68ff] to-[#5f4ce8] text-white'
+                                    ? 'bubble-own rounded-br-md bg-gradient-to-br from-[#7b68ff] to-[#5f4ce8] text-white'
                                     : 'rounded-bl-md border border-white/[0.06] bg-[#141722] text-white/90',
                                 )}
                               >
@@ -471,7 +471,7 @@ export function ChatView({
                               className={cx(
                                 'max-w-full whitespace-pre-wrap break-words [overflow-wrap:anywhere] rounded-2xl px-3.5 py-2.5 text-[14.5px] leading-relaxed',
                                 own
-                                  ? 'rounded-br-md bg-gradient-to-br from-[#7b68ff] to-[#5f4ce8] text-white shadow-[0_10px_30px_-14px_rgba(99,80,240,0.9)]'
+                                  ? 'bubble-own rounded-br-md bg-gradient-to-br from-[#7b68ff] to-[#5f4ce8] text-white shadow-[0_10px_30px_-14px_rgba(99,80,240,0.9)]'
                                   : 'rounded-bl-md border border-white/[0.06] bg-[#141722] text-white/90',
                               )}
                             >
